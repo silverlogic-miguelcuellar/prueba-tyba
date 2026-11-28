@@ -1,3 +1,4 @@
+import 'package:flutter_app_tyba/domain/domain.dart';
 import 'package:flutter_app_tyba/presentation/presentation.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,6 +11,13 @@ final appRuter = GoRouter(
       builder: (context, state) => HomeListPage(),
     ),
     //! detail page
-    GoRoute(path: DetailPage.path, builder: (context, state) => DetailPage()),
+    GoRoute(
+      path: DetailPage.path,
+      builder: (context, state) {
+        final extra = state.extra as UniversityModel;
+
+        return DetailPage(data: extra);
+      },
+    ),
   ],
 );

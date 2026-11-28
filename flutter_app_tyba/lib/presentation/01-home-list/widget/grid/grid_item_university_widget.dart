@@ -9,42 +9,47 @@ class GridItemUniversityWidget extends StatelessWidget {
     required this.width,
     required this.initialsColors,
     required this.data,
+    required this.onTap,
   });
 
   final double width;
   final ({Color bg, Color txt}) initialsColors;
   final UniversityModel data;
+  final Function() onTap;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final height = 255.0;
 
-    return Container(
-      width: width,
-      height: height,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.outline),
-        borderRadius: BorderRadius.circular(17),
-      ),
-      child: Column(
-        crossAxisAlignment: .start,
-        mainAxisSize: .min,
-        children: [
-          //! Imagen
-          _Image(
-            height: height * .45,
-            initialsColors: initialsColors,
-            data: data,
-          ),
-          //! Textos - info
-          Padding(
-            padding: .symmetric(horizontal: 13, vertical: 13),
-            child: _InfoText(data: data, textTheme: textTheme),
-          ),
-        ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: width,
+        height: height,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.outline),
+          borderRadius: BorderRadius.circular(17),
+        ),
+        child: Column(
+          crossAxisAlignment: .start,
+          mainAxisSize: .min,
+          children: [
+            //! Imagen
+            _Image(
+              height: height * .45,
+              initialsColors: initialsColors,
+              data: data,
+            ),
+            //! Textos - info
+            Padding(
+              padding: .symmetric(horizontal: 13, vertical: 13),
+              child: _InfoText(data: data, textTheme: textTheme),
+            ),
+          ],
+        ),
       ),
     );
   }

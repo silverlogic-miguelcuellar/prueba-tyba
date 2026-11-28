@@ -8,51 +8,56 @@ class ListItemUniversityWidget extends StatelessWidget {
     super.key,
     required this.initialsColors,
     required this.data,
+    required this.onTap,
   });
 
   final ({Color bg, Color txt}) initialsColors;
   final UniversityModel data;
+  final Function() onTap;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      alignment: .center,
-      width: .infinity,
-      padding: .symmetric(horizontal: 13, vertical: 13),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        border: Border.all(color: AppColors.outline),
-        borderRadius: BorderRadius.all(Radius.circular(17)),
-      ),
-      child: Row(
-        crossAxisAlignment: .center,
-        mainAxisAlignment: .spaceBetween,
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                //! Iniciales
-                _Initials(
-                  initialsColors: initialsColors,
-                  data: data,
-                  textTheme: textTheme,
-                ),
-                // Espacio
-                spaceHWidget(value: 13),
-                //! Textos - info
-                Flexible(
-                  child: _InfoText(data: data, textTheme: textTheme),
-                ),
-              ],
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        alignment: .center,
+        width: .infinity,
+        padding: .symmetric(horizontal: 13, vertical: 13),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          border: Border.all(color: AppColors.outline),
+          borderRadius: BorderRadius.all(Radius.circular(17)),
+        ),
+        child: Row(
+          crossAxisAlignment: .center,
+          mainAxisAlignment: .spaceBetween,
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  //! Iniciales
+                  _Initials(
+                    initialsColors: initialsColors,
+                    data: data,
+                    textTheme: textTheme,
+                  ),
+                  // Espacio
+                  spaceHWidget(value: 13),
+                  //! Textos - info
+                  Flexible(
+                    child: _InfoText(data: data, textTheme: textTheme),
+                  ),
+                ],
+              ),
             ),
-          ),
-          // Espacio
-          spaceHWidget(value: 5),
-          //! Icono
-          Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
-        ],
+            // Espacio
+            spaceHWidget(value: 5),
+            //! Icono
+            Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
+          ],
+        ),
       ),
     );
   }

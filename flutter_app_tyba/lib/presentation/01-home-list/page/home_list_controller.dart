@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_app_tyba/configuration/configuration.dart';
 import 'package:flutter_app_tyba/domain/domain.dart';
 import 'package:flutter_app_tyba/infrastructure/infraestructure.dart';
+import 'package:flutter_app_tyba/presentation/presentation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeListState {
   final bool isLoading;
@@ -148,5 +151,10 @@ class HomeListController extends Notifier<HomeListState> {
     // Por terminos de tiempo haré el tratamiento de un error generico.
 
     state = state.copyWith(hasLoadError: true, isLoading: false);
+  }
+
+  //! Ir a detalle
+  void goToDetail(BuildContext context, int dataIndex) {
+    context.push(DetailPage.path, extra: state.data[dataIndex]);
   }
 }

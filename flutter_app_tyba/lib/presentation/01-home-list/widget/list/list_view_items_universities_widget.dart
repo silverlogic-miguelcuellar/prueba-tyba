@@ -8,10 +8,12 @@ class ListViewItemsUniversitiesWidget extends StatelessWidget {
     super.key,
     required this.data,
     required this.onLoadMore,
+    required this.onGoToDetail,
   });
 
   final List<UniversityModel> data;
   final VoidCallback onLoadMore;
+  final Function(int) onGoToDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,9 @@ class ListViewItemsUniversitiesWidget extends StatelessWidget {
           return ListItemUniversityWidget(
             initialsColors: (bg: avatarColors.$1, txt: avatarColors.$2),
             data: data[index],
+            onTap: () {
+              onGoToDetail.call(index);
+            },
           );
         },
       ),

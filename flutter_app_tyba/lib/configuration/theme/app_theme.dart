@@ -6,6 +6,8 @@ final appTheme = ThemeData(
   elevatedButtonTheme: _elevatedButtonTheme(),
   textTheme: _textTheme(),
   progressIndicatorTheme: _progressIndicatorTheme(),
+  dividerTheme: _dividerTheme(),
+  textSelectionTheme: _textSelectionTheme(),
 );
 
 //! Tema del botón elevado
@@ -25,6 +27,20 @@ ElevatedButtonThemeData? _elevatedButtonTheme() {
 //! Tema del circulo de carga
 ProgressIndicatorThemeData? _progressIndicatorTheme() {
   return ProgressIndicatorThemeData(color: AppColors.primary);
+}
+
+//! Tema del divider
+DividerThemeData? _dividerTheme() {
+  return DividerThemeData(color: AppColors.surfaceVariant);
+}
+
+//! Tema del input de texto, texto seleccionado, etc
+TextSelectionThemeData? _textSelectionTheme() {
+  return TextSelectionThemeData(
+    cursorColor: AppColors.primary,
+    selectionColor: AppColors.primaryContainer,
+    selectionHandleColor: AppColors.primary,
+  );
 }
 
 //! Tema del texto

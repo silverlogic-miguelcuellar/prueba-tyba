@@ -11,6 +11,7 @@ class HomeListUniversitiesView extends StatelessWidget {
     required this.isLoadMoreData,
     required this.data,
     required this.onLoadMore,
+    required this.onGoToDetail,
   });
 
   final int loadedUniversities;
@@ -18,6 +19,7 @@ class HomeListUniversitiesView extends StatelessWidget {
   final bool isLoadMoreData;
   final List<UniversityModel> data;
   final VoidCallback onLoadMore;
+  final Function(int) onGoToDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +45,13 @@ class HomeListUniversitiesView extends StatelessWidget {
             .list => ListViewItemsUniversitiesWidget(
               data: data,
               onLoadMore: onLoadMore,
+              onGoToDetail: onGoToDetail,
             ),
             //! Cuadricula
             .grid => GridViewItemsUniversitiesWidget(
               data: data,
               onLoadMore: onLoadMore,
+              onGoToDetail: onGoToDetail,
             ),
           },
         ),

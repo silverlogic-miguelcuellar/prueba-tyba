@@ -17,7 +17,7 @@ class HomeListAppBar extends StatelessWidget {
         //! Titulo
         Text(
           'Universidades',
-          style: textTheme.headlineMedium?.copyWith(fontWeight: .w600),
+          style: textTheme.titleLarge?.copyWith(fontWeight: .w600),
         ),
         //! Acciones
         Row(

@@ -70,6 +70,9 @@ class _HomeListPageState extends ConsumerState<HomeListPage> {
                     isLoadMoreData: state.isLoadingMoreData,
                     data: state.data,
                     onLoadMore: controller.loadMore,
+                    onGoToDetail: (int index) {
+                      controller.goToDetail(context, index);
+                    },
                   ),
                 ),
               ],

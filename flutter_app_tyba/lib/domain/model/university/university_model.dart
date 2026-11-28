@@ -43,11 +43,8 @@ class UniversityModel {
     // RegExp -> Uno o más espacios cuenta como 1
     final words = name.trim().split(RegExp(r'\s+'));
     if (words.isEmpty) return '';
-    if (words.length == 1) return words.first.substring(0, 1).toUpperCase();
 
-    final first = words.first.substring(0, 1);
-    final last = words.last.substring(0, 1);
-    return '$first$last'.toUpperCase();
+    return words.take(2).map((w) => w.substring(0, 1)).join().toUpperCase();
   }
 
   String get webPagesAsString => webPages.join(', ');
