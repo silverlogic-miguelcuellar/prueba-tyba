@@ -1,17 +1,34 @@
 # flutter_app_tyba
 
-A new Flutter project.
+Prueba técnica Flutter: listado de universidades (vista lista/cuadrícula con paginación) y detalle con carga de imagen y número de estudiantes.
 
-## Getting Started
+## Requisitos
 
-This project is a starting point for a Flutter application.
+- Flutter `3.47.0` (ver `.fvmrc`)
+- Dart `^3.13.0`
 
-A few resources to get you started if this is your first Flutter project:
+Se recomienda usar [FVM](https://fvm.app/) para fijar la versión exacta de Flutter del proyecto:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+fvm install
+fvm use
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Dependencias principales
+
+- `flutter_riverpod` — manejo de estado
+- `go_router` — navegación
+- `image_picker` — cámara / galería
+
+## Cómo correr el proyecto
+
+```bash
+flutter pub get
+flutter run
+```
+
+(o `fvm flutter pub get` / `fvm flutter run` si usas FVM)
+
+## Datos
+
+El listado de universidades se carga desde `assets/universities.json` (dataset local, simula una API paginada de 20 en 20).
