@@ -18,7 +18,7 @@ class HomeListUniversitiesView extends StatelessWidget {
   final HomeListUniversitiesViewStateEnum viewDataState;
   final bool isLoadMoreData;
   final List<UniversityModel> data;
-  final VoidCallback onLoadMore;
+  final Function() onLoadMore;
   final Function(int) onGoToDetail;
 
   @override

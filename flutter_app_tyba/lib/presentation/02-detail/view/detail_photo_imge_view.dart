@@ -1,16 +1,29 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_app_tyba/configuration/configuration.dart';
 import 'package:flutter_app_tyba/presentation/presentation.dart';
 
 class DetailPhotoImgeView extends StatelessWidget {
-  const DetailPhotoImgeView({super.key, required this.onUploadImage});
+  const DetailPhotoImgeView({
+    super.key,
+    required this.onUploadImage,
+    this.fileImg,
+  });
 
-  final VoidCallback onUploadImage;
+  final Function() onUploadImage;
+  final File? fileImg;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
+    //! Imagen
+    if (fileImg != null) {
+      return _PhotoPreview(fileImg: fileImg!, onUploadImage: onUploadImage);
+    }
+
+    //! Sin imagen
     return Container(
       width: .infinity,
       alignment: .center,
@@ -44,6 +57,50 @@ class DetailPhotoImgeView extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               shape: StadiumBorder(),
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PhotoPreview extends StatelessWidget {
+  const _PhotoPreview({required this.fileImg, required this.onUploadImage});
+
+  final File fileImg;
+  final Function() onUploadImage;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      width: .infinity,
+      height: 220,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+      child: Stack(
+        alignment: .bottomCenter,
+        children: [
+          //! Imagen
+          Positioned.fill(child: Image.file(fileImg, fit: .cover)),
+          //! Botón - cambiar imagen
+          Positioned(
+            bottom: 16,
+            child: ElevatedButton.icon(
+              onPressed: onUploadImage,
+              icon: Icon(Icons.camera_alt_outlined, color: AppColors.onPrimary),
+              label: Text(
+                'Cambiar imagen',
+                style: textTheme.labelLarge?.copyWith(
+                  color: AppColors.onPrimary,
+                ),
+              ),
+              style: ElevatedButton.styleFrom(
+                shape: StadiumBorder(),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              ),
             ),
           ),
         ],

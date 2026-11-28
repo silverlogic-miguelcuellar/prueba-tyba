@@ -12,7 +12,7 @@ class GridViewItemsUniversitiesWidget extends StatelessWidget {
   });
 
   final List<UniversityModel> data;
-  final VoidCallback onLoadMore;
+  final Function() onLoadMore;
   final Function(int) onGoToDetail;
 
   @override

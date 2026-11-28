@@ -28,6 +28,18 @@ class UniversityModel {
     );
   }
 
+  UniversityModel copyWith({int? studentsCount}) {
+    return UniversityModel(
+      name: name,
+      country: country,
+      alphaTwoCode: alphaTwoCode,
+      stateProvince: stateProvince,
+      domains: domains,
+      webPages: webPages,
+      studentsCount: studentsCount ?? this.studentsCount,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'name': name,

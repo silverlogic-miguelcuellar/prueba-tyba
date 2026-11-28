@@ -8,11 +8,14 @@ export 'package:flutter_app_tyba/presentation/01-home-list/widget/grid/grid_view
 export 'package:flutter_app_tyba/presentation/01-home-list/widget/list/list_item_university_widget.dart';
 export 'package:flutter_app_tyba/presentation/01-home-list/widget/list/list_view_items_universities_widget.dart';
 export 'package:flutter_app_tyba/presentation/02-detail/page/detail_page.dart';
+export 'package:flutter_app_tyba/presentation/02-detail/page/detail_page_controller.dart';
 export 'package:flutter_app_tyba/presentation/02-detail/view/detail_app_bar_view.dart';
 export 'package:flutter_app_tyba/presentation/02-detail/view/detail_card_information_view.dart';
 export 'package:flutter_app_tyba/presentation/02-detail/view/detail_photo_imge_view.dart';
 export 'package:flutter_app_tyba/presentation/02-detail/view/detil_input_number_students_view.dart';
+export 'package:flutter_app_tyba/presentation/global/helper/add_image_sheet_helper.dart';
 export 'package:flutter_app_tyba/presentation/global/helper/general_padding_helper.dart';
+export 'package:flutter_app_tyba/presentation/global/widget/add_image_sheet_widget.dart';
 export 'package:flutter_app_tyba/presentation/global/widget/custom_circle_icon_button_widget.dart';
 export 'package:flutter_app_tyba/presentation/global/widget/custom_text_field_widget.dart';
 export 'package:flutter_app_tyba/presentation/global/widget/space_widget.dart';

@@ -4,7 +4,12 @@ import 'package:flutter_app_tyba/configuration/configuration.dart';
 import 'package:flutter_app_tyba/presentation/presentation.dart';
 
 class DetilInputNumberStudentsView extends StatelessWidget {
-  const DetilInputNumberStudentsView({super.key});
+  const DetilInputNumberStudentsView({
+    super.key,
+    required this.onSaveStudentsCount,
+  });
+
+  final Function() onSaveStudentsCount;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +34,7 @@ class DetilInputNumberStudentsView extends StatelessWidget {
         SizedBox(
           width: .infinity,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: onSaveStudentsCount,
             style: ElevatedButton.styleFrom(
               shape: StadiumBorder(),
               padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),

@@ -90,7 +90,7 @@ class HomeListController extends Notifier<HomeListState> {
     );
   }
 
-  //! Disponer
+  //! Destruir
   void _dispose() {}
 
   //! Reintentar
