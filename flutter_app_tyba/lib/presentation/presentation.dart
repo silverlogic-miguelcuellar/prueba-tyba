@@ -1,6 +1,7 @@
 export 'package:flutter_app_tyba/presentation/01-home-list/page/home_list_controller.dart';
 export 'package:flutter_app_tyba/presentation/01-home-list/page/home_list_page.dart';
 export 'package:flutter_app_tyba/presentation/01-home-list/view/home_list_app_bar.dart';
+export 'package:flutter_app_tyba/presentation/01-home-list/view/home_list_app_error.dart';
 export 'package:flutter_app_tyba/presentation/01-home-list/view/home_list_universities_view.dart';
 export 'package:flutter_app_tyba/presentation/01-home-list/widget/grid/grid_item_university_widget.dart';
 export 'package:flutter_app_tyba/presentation/01-home-list/widget/grid/grid_view_items_universities_widget.dart';

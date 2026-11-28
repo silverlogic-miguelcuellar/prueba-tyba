@@ -25,6 +25,7 @@ class _HomeListPageState extends ConsumerState<HomeListPage> {
 
     final viewState = state.viewDataState;
     final isLoading = state.isLoading;
+    final hasError = state.hasLoadError;
 
     return Scaffold(
       body: Padding(
@@ -34,16 +35,24 @@ class _HomeListPageState extends ConsumerState<HomeListPage> {
             children: [
               //! App bar
               HomeListAppBar(
-                onGridView: viewState != .grid && !isLoading
+                onGridView: viewState != .grid && !isLoading && !hasError
                     ? controller.onGridView
                     : null,
-                onListView: viewState != .list && !isLoading
+                onListView: viewState != .list && !isLoading && !hasError
                     ? controller.onListView
                     : null,
               ),
               // Espacio
               spaceVWidget(),
-              if (isLoading) ...[
+              if (hasError) ...[
+                Expanded(
+                  child: HomeListAppError(
+                    retry: () async {
+                      await controller.retry();
+                    },
+                  ),
+                ),
+              ] else if (isLoading) ...[
                 Expanded(
                   child: Center(
                     child: Text(
