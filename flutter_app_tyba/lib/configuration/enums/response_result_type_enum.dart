@@ -1,0 +1,1 @@
+enum ResponseResultTypeEnum { success, error }

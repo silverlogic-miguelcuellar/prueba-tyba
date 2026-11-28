@@ -9,6 +9,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(title: 'Material App', routerConfig: appRuter);
+    return MaterialApp.router(
+      title: 'Prueba - Tyba',
+      routerConfig: appRuter,
+      theme: appTheme,
+    );
   }
 }

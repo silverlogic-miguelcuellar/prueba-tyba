@@ -2,6 +2,7 @@ import 'package:flutter_app_tyba/presentation/presentation.dart';
 import 'package:go_router/go_router.dart';
 
 final appRuter = GoRouter(
+  initialLocation: HomeListPage.path,
   routes: [
     //! list page
     GoRoute(

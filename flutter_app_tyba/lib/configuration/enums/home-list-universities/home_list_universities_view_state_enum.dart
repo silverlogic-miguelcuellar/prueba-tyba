@@ -1,0 +1,1 @@
+enum HomeListUniversitiesViewStateEnum { list, grid }
